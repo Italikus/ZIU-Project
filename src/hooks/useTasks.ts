@@ -29,7 +29,11 @@ export function useCreateTask() {
   const pushToast = usePushToast();
   return useMutation({
     mutationFn: (draft: TaskDraft) => api.createTask(draft),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: taskKeys.all }),
+    // Fire-and-forget the refetch so the mutation settles immediately and
+    // callers' onSuccess (navigate/toast) is not blocked on the background fetch.
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: taskKeys.all });
+    },
     onError: (error) => pushToast(errorMessage(error), 'error'),
   });
 }
@@ -52,8 +56,12 @@ export function useUpdateTask() {
       if (context?.previous) queryClient.setQueryData(taskKeys.all, context.previous);
       pushToast(errorMessage(error), 'error');
     },
-    onSuccess: (task: Task) => queryClient.setQueryData(taskKeys.detail(task.id), task),
-    onSettled: () => queryClient.invalidateQueries({ queryKey: taskKeys.all }),
+    onSuccess: (task: Task) => {
+      queryClient.setQueryData(taskKeys.detail(task.id), task);
+    },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: taskKeys.all });
+    },
   });
 }
 
@@ -62,7 +70,9 @@ export function useDeleteTask() {
   const pushToast = usePushToast();
   return useMutation({
     mutationFn: (id: string) => api.deleteTask(id),
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: taskKeys.all }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: taskKeys.all });
+    },
     onError: (error) => pushToast(errorMessage(error), 'error'),
   });
 }

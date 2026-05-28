@@ -6,6 +6,7 @@ import AllTasks from './pages/AllTasks';
 import TaskDetail from './pages/TaskDetail';
 import TaskFormPage from './pages/TaskFormPage';
 import Stats from './pages/Stats';
+import { Toaster } from './components/feedback/Toaster';
 
 export default function App() {
   const location = useLocation();
@@ -33,6 +34,8 @@ export default function App() {
           <Route path="/tasks/:id/edit" element={<TaskFormPage mode="edit" />} />
         </Routes>
       )}
+
+      <Toaster />
     </>
   );
 }

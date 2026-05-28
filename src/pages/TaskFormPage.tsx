@@ -31,24 +31,18 @@ export default function TaskFormPage({ mode }: { mode: 'create' | 'edit' }) {
     else navigate('/');
   };
 
-  const handleSubmit = (draft: TaskDraft) => {
-    if (mode === 'create') {
-      createTask.mutate(draft, {
-        onSuccess: () => {
-          pushToast('Task added successfully!', 'success');
-          close();
-        },
-      });
-    } else if (id) {
-      updateTask.mutate(
-        { id, patch: draft },
-        {
-          onSuccess: () => {
-            pushToast('Task updated successfully!', 'success');
-            close();
-          },
-        },
-      );
+  const handleSubmit = async (draft: TaskDraft) => {
+    try {
+      if (mode === 'create') {
+        await createTask.mutateAsync(draft);
+        pushToast('Task added successfully!', 'success');
+      } else if (id) {
+        await updateTask.mutateAsync({ id, patch: draft });
+        pushToast('Task updated successfully!', 'success');
+      }
+      close();
+    } catch {
+      // error toast handled by the mutation hook
     }
   };
 
