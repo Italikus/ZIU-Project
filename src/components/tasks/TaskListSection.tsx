@@ -1,6 +1,9 @@
 import Box from '@mui/material/Box';
+import Button from '@mui/material/Button';
+import AddRoundedIcon from '@mui/icons-material/AddRounded';
 import useMediaQuery from '@mui/material/useMediaQuery';
 import { useTheme } from '@mui/material/styles';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { useTasks, useUpdateTask } from '../../hooks/useTasks';
 import { useFilter, useSearch } from '../../store/uiStore';
 import type { FilterTab } from '../../store/uiStore';
@@ -30,6 +33,8 @@ function emptyMessage(filter: FilterTab, search: string): string {
 export function TaskListSection() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
+  const navigate = useNavigate();
+  const location = useLocation();
   const { data, isLoading, isError, error, refetch, isFetching } = useTasks();
   const { filter } = useFilter();
   const { search } = useSearch();
@@ -47,7 +52,21 @@ export function TaskListSection() {
 
   return (
     <Box>
-      <FilterTabs />
+      <Box
+        sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 2 }}
+      >
+        <FilterTabs />
+        {isDesktop && (
+          <Button
+            variant="contained"
+            startIcon={<AddRoundedIcon />}
+            onClick={() => navigate('/tasks/new', { state: { backgroundLocation: location } })}
+            sx={{ flexShrink: 0 }}
+          >
+            New Task
+          </Button>
+        )}
+      </Box>
       <Box sx={{ mt: 2 }}>
         {isLoading ? (
           <TaskSkeleton count={5} />
