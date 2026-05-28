@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import Box from '@mui/material/Box';
 import List from '@mui/material/List';
+import ListItem from '@mui/material/ListItem';
 import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
@@ -39,27 +40,30 @@ export function Sidebar() {
       </Typography>
       <List sx={{ px: 1 }}>
         {navItems.map((item) => (
-          <ListItemButton
-            key={item.to}
-            component={NavLink}
-            to={item.to}
-            end={item.to === '/'}
-            sx={{
-              borderRadius: 2,
-              mb: 0.5,
-              color: 'text.secondary',
-              '&.active': {
-                bgcolor: alpha(tokens.brand, 0.16),
-                color: 'primary.light',
-                '& .MuiListItemIcon-root': { color: 'primary.light' },
-              },
-            }}
-          >
-            <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}>
-              <item.icon fontSize="small" />
-            </ListItemIcon>
-            <ListItemText primary={item.desktopLabel} slotProps={{ primary: { sx: { fontWeight: 600 } } }} />
-          </ListItemButton>
+          <ListItem key={item.to} disablePadding sx={{ mb: 0.5 }}>
+            <ListItemButton
+              component={NavLink}
+              to={item.to}
+              end={item.to === '/'}
+              sx={{
+                borderRadius: 2,
+                color: 'text.secondary',
+                '&.active': {
+                  bgcolor: alpha(tokens.brand, 0.16),
+                  color: 'primary.light',
+                  '& .MuiListItemIcon-root': { color: 'primary.light' },
+                },
+              }}
+            >
+              <ListItemIcon sx={{ minWidth: 36, color: 'inherit' }}>
+                <item.icon fontSize="small" />
+              </ListItemIcon>
+              <ListItemText
+                primary={item.desktopLabel}
+                slotProps={{ primary: { sx: { fontWeight: 600 } } }}
+              />
+            </ListItemButton>
+          </ListItem>
         ))}
       </List>
     </Box>

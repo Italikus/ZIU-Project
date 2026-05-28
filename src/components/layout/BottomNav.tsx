@@ -34,7 +34,13 @@ export function BottomNav() {
         showLabels
         value={index === -1 ? false : index}
         onChange={(_, next) => navigate(navItems[next].to)}
-        sx={{ bgcolor: 'transparent', height: BOTTOMNAV_HEIGHT }}
+        sx={{
+          bgcolor: 'transparent',
+          height: BOTTOMNAV_HEIGHT,
+          '& .Mui-selected, & .Mui-selected .MuiBottomNavigationAction-label': {
+            color: 'primary.light',
+          },
+        }}
       >
         {navItems.map((item) => (
           <BottomNavigationAction key={item.to} label={item.label} icon={<item.icon />} />

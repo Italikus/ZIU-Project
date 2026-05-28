@@ -14,7 +14,7 @@ export const tokens = {
   checkbox: '#6b6b73',
   brand: '#409e47', // bright brand green (accents/indicators)
   brandStrong: '#2e7d32', // primary.main — passes 4.5:1 with white button text
-  green: '#59c761', // green text on dark surfaces
+  green: '#6ed877', // green text/accents on dark surfaces — AA even over tinted active backgrounds
   orange: '#f28c26',
   red: '#ef5350',
   blue: '#5aa9e6',
@@ -85,6 +85,11 @@ export const theme = createTheme({
     },
     MuiLinearProgress: {
       styleOverrides: { root: { height: 8, borderRadius: 4, backgroundColor: tokens.surfaceAlt } },
+    },
+    MuiCheckbox: {
+      styleOverrides: {
+        root: { '&.Mui-checked': { color: tokens.green } },
+      },
     },
   },
 });

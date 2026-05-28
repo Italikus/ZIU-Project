@@ -27,7 +27,9 @@ export function TopBar() {
         <Box sx={{ flexGrow: 1, display: 'flex', justifyContent: 'center' }}>
           <SearchField />
         </Box>
-        <Avatar sx={{ bgcolor: 'primary.main', width: 36, height: 36, fontSize: 13, fontWeight: 700 }}>
+        <Avatar
+          sx={{ bgcolor: 'primary.main', color: '#fff', width: 36, height: 36, fontSize: 13, fontWeight: 700 }}
+        >
           JK
         </Avatar>
       </Toolbar>

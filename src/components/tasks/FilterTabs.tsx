@@ -22,6 +22,8 @@ export function FilterTabs() {
       sx={{
         minHeight: 40,
         '& .MuiTab-root': { minHeight: 40, textTransform: 'none', fontWeight: 600 },
+        '& .MuiTab-root.Mui-selected': { color: 'primary.light' },
+        '& .MuiTabs-indicator': { backgroundColor: 'primary.light' },
       }}
     >
       {TABS.map((tab) => (
