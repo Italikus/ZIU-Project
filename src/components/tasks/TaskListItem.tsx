@@ -1,4 +1,5 @@
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import Card from '@mui/material/Card';
 import CardActionArea from '@mui/material/CardActionArea';
 import Box from '@mui/material/Box';
@@ -19,7 +20,13 @@ export function TaskListItem({ task, onToggle }: TaskListItemProps) {
   const done = task.status === 'completed';
 
   return (
-    <Card sx={{ mb: 1.5 }}>
+    <Card
+      component={motion.div}
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2 }}
+      sx={{ mb: 1.5 }}
+    >
       <Box sx={{ display: 'flex', alignItems: 'center', pr: 1 }}>
         <Checkbox
           checked={done}
