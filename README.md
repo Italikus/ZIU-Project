@@ -1,73 +1,115 @@
-# React + TypeScript + Vite
+# ZIU Task Manager
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Aplikacja webowa do zarządzania zadaniami (task manager) zbudowana w React + Vite na
+podstawie projektu w Figmie. Ciemny motyw, podejście **mobile-first**, pełna obsługa
+stanów (ładowanie / sukces / błąd) oraz zmockowane API.
 
-Currently, two official plugins are available:
+- **Projekt w Figmie:** [ZIU Task Manager](https://www.figma.com/design/WqHK3Z9c9jwXDJV29jbxev/ZIU-Task-Manager?node-id=0-1)
+- **Demo na żywo:** _do uzupełnienia po wdrożeniu (np. Vercel / Netlify)_
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Funkcje
 
-## React Compiler
+- **Dashboard** – powitanie, statystyki (Total / Completed / In Progress / Overdue) oraz
+  lista zadań z zakładkami filtra: All / Today / Upcoming / Done.
+- **Lista zadań responsywna** – karty na urządzeniach mobilnych, tabela na desktopie.
+- **Dodawanie i edycja zadania** – formularz z walidacją (modal na desktopie, pełny ekran
+  na telefonie).
+- **Szczegóły zadania** – priorytet, kategoria, status, postęp, oznaczanie jako ukończone,
+  usuwanie z oknem potwierdzenia.
+- **Statystyki** – wskaźnik ukończenia oraz podział wg priorytetu, kategorii i statusu.
+- **Wyszukiwarka** zadań po tytule/opisie.
+- **Stany interfejsu** – skeletony przy ładowaniu, spinnery, toasty sukcesu/błędu, obsługa
+  błędów sieci z możliwością ponowienia (przełącznik „Simulate network errors” na ekranie
+  Statistics).
+- **Dostępność (WCAG 2 AA)** – semantyczny HTML, etykiety ARIA, nawigacja klawiaturą,
+  widoczny fokus, kontrast AA. Audyt **axe-core**: 0 błędów.
+- **Animacje** – przejścia między widokami i mikrointerakcje (Framer Motion), z
+  poszanowaniem `prefers-reduced-motion`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Stos technologiczny
 
-## Expanding the ESLint configuration
+| Obszar | Technologia |
+| --- | --- |
+| Framework | React 19 + TypeScript |
+| Bundler | Vite |
+| Biblioteka UI | MUI (Material UI) + Emotion |
+| Routing | React Router |
+| Stan serwera | TanStack Query (React Query) |
+| Stan globalny UI | Zustand |
+| Formularze + walidacja | React Hook Form + Zod |
+| Mock API | MSW (Mock Service Worker) + localStorage |
+| Animacje | Framer Motion |
+| Czcionka | Inter (@fontsource) |
+| Audyt dostępności | axe-core |
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Uruchomienie
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Wymagania: **Node.js 20.19+ lub 22.12+** oraz npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+```bash
+# instalacja zależności
+npm install
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+# serwer deweloperski (http://localhost:5173)
+npm run dev
+
+# build produkcyjny
+npm run build
+
+# podgląd builda produkcyjnego
+npm run preview
+
+# lint
+npm run lint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Dane zadań są mockowane przez MSW i przechowywane w `localStorage` przeglądarki, więc
+aplikacja działa bez backendu. Aby wyczyścić dane i przywrócić przykładowe zadania, usuń
+klucz `ziu-task-manager.tasks` z localStorage (lub wyczyść dane witryny) i odśwież stronę.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Mock API i obsługa błędów
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Warstwa sieciowa to REST zmockowany przez MSW (`src/mocks/`):
+
+- `GET /api/tasks`, `GET /api/tasks/:id`
+- `POST /api/tasks`
+- `PUT /api/tasks/:id`
+- `DELETE /api/tasks/:id`
+
+Każde żądanie ma sztuczne opóźnienie (widoczne skeletony/spinnery). Na ekranie
+**Statistics** znajduje się przełącznik **„Simulate network errors”** – po włączeniu mock
+zwraca błędy 500, dzięki czemu można zobaczyć komunikaty błędów, toasty i przycisk
+ponowienia.
+
+## Struktura projektu
+
 ```
+src/
+  api/         # klient fetch + funkcje CRUD
+  components/
+    layout/    # TopBar, Sidebar, BottomNav, FAB, AppLayout
+    tasks/     # karty, tabela, formularz, odznaki, statystyki
+    feedback/  # Toaster, ConfirmDialog, skeleton, spinner, stan błędu
+  hooks/       # hooki TanStack Query
+  lib/         # walidacja (Zod), helpery dat, funkcje na zadaniach
+  mocks/       # MSW: handlery, „baza” w localStorage, seed
+  pages/       # Dashboard, AllTasks, TaskDetail, TaskFormPage, Stats
+  store/       # globalny stan UI (Zustand)
+  theme.ts     # motyw MUI (tokeny z Figmy, dostrojone pod kontrast AA)
+```
+
+## Wdrożenie (deploy)
+
+Aplikacja to statyczny build SPA – działa na Vercel, Netlify lub GitHub Pages.
+
+- Build: `npm run build` → katalog `dist/`.
+- Wymagany **fallback SPA** (przekierowanie wszystkich ścieżek do `index.html`), aby
+  działały trasy React Router. Vercel/Netlify robią to domyślnie dla SPA.
+- Plik `public/mockServiceWorker.js` jest kopiowany do `dist/` i obsługuje mock API także
+  na produkcji.
+- Dla GitHub Pages dodatkowo ustaw `base` w `vite.config.ts` na nazwę repozytorium oraz
+  dodaj fallback dla SPA (np. kopię `index.html` jako `404.html`).
+
+## Autor
+
+Projekt zaliczeniowy – Bartłomiej Podlewski.
