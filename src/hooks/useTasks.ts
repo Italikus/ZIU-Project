@@ -39,11 +39,21 @@ export function useUpdateTask() {
   const pushToast = usePushToast();
   return useMutation({
     mutationFn: ({ id, patch }: { id: string; patch: UpdateTaskPatch }) => api.updateTask(id, patch),
-    onSuccess: (task: Task) => {
-      queryClient.invalidateQueries({ queryKey: taskKeys.all });
-      queryClient.setQueryData(taskKeys.detail(task.id), task);
+    // Optimistically reflect the change in the list so toggles feel instant.
+    onMutate: async ({ id, patch }) => {
+      await queryClient.cancelQueries({ queryKey: taskKeys.all });
+      const previous = queryClient.getQueryData<Task[]>(taskKeys.all);
+      queryClient.setQueryData<Task[]>(taskKeys.all, (old) =>
+        old?.map((t) => (t.id === id ? { ...t, ...patch } : t)),
+      );
+      return { previous };
     },
-    onError: (error) => pushToast(errorMessage(error), 'error'),
+    onError: (error, _vars, context) => {
+      if (context?.previous) queryClient.setQueryData(taskKeys.all, context.previous);
+      pushToast(errorMessage(error), 'error');
+    },
+    onSuccess: (task: Task) => queryClient.setQueryData(taskKeys.detail(task.id), task),
+    onSettled: () => queryClient.invalidateQueries({ queryKey: taskKeys.all }),
   });
 }
 
