@@ -5,7 +5,7 @@ podstawie projektu w Figmie. Ciemny motyw, podejście **mobile-first**, pełna o
 stanów (ładowanie / sukces / błąd) oraz zmockowane API.
 
 - **Projekt w Figmie:** [ZIU Task Manager](https://www.figma.com/design/WqHK3Z9c9jwXDJV29jbxev/ZIU-Task-Manager?node-id=0-1)
-- **Demo na żywo:** _do uzupełnienia po wdrożeniu (np. Vercel / Netlify)_
+- **Demo na żywo:** [Task manager](https://bucolic-centaur-b0143d.netlify.app/)
 
 ## Funkcje
 
@@ -100,15 +100,9 @@ src/
 
 ## Wdrożenie (deploy)
 
-Aplikacja to statyczny build SPA – działa na Vercel, Netlify lub GitHub Pages.
+Aplikacja to statyczny build SPA – działa Netlify.
 
 - Build: `npm run build` → katalog `dist/`.
-- Wymagany **fallback SPA** (przekierowanie wszystkich ścieżek do `index.html`), aby
-  działały trasy React Router. Vercel/Netlify robią to domyślnie dla SPA.
-- Plik `public/mockServiceWorker.js` jest kopiowany do `dist/` i obsługuje mock API także
-  na produkcji.
-- Dla GitHub Pages dodatkowo ustaw `base` w `vite.config.ts` na nazwę repozytorium oraz
-  dodaj fallback dla SPA (np. kopię `index.html` jako `404.html`).
 
 ## Autor
 
